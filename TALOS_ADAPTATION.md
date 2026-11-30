@@ -35,7 +35,7 @@ The two harnesses require a Talos version supporting the documented export flags
 
 Use https://talos.love for the product, https://agent.talos.love for online chats, and https://docs.talos.love/ for documentation. Do not substitute product addresses into dependency documentation, API endpoints, upstream attribution, or license texts.
 
-The `.claude-plugin` directory remains only as an interoperable marketplace serialization location. It is not an instruction to install another host. The catalog name is `talos-skills`, version `2.0.0`, and Talos discovers individual skill directories.
+The compatibility marketplace directory has been removed. Talos scans `skills/<name>/SKILL.md` directly; no repository-wide manifest or collection registration is needed. Each skill now includes native `agents/talos.yaml` metadata with top-level `display_name` and `short_description`, matching the actual Talos skill loader. The skill template provides the same format. Names, author metadata, licenses, and upstream source records remain separate from these display labels.
 
 ## Verification boundaries
 

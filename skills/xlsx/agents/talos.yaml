@@ -1,0 +1,3 @@
+display_name: Spreadsheets in Talos
+short_description: Create, clean, analyze, and edit spreadsheet files in Talos using
+  openpyxl and Python CSV tools

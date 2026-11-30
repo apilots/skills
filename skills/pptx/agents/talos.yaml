@@ -1,0 +1,3 @@
+display_name: Presentations in Talos
+short_description: Create, inspect, and update PowerPoint presentations in Talos using
+  python-pptx and optional office rendering

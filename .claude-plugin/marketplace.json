@@ -1,17 +1,17 @@
 {
-  "name": "anthropic-agent-skills",
+  "name": "talos-skills",
   "owner": {
-    "name": "Keith Lazuka",
-    "email": "klazuka@anthropic.com"
+    "name": "Talos",
+    "url": "https://github.com/apilots"
   },
   "metadata": {
-    "description": "Anthropic example skills",
-    "version": "1.0.0"
+    "description": "Talos adaptation of the Anthropic skills marketplace with per-skill upstream licenses",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "document-skills",
-      "description": "Collection of document processing suite including Excel, Word, PowerPoint, and PDF capabilities",
+      "description": "Upstream document skills for Excel, Word, PowerPoint, and PDF under restrictive Anthropic terms; separate authorization is required for redistribution",
       "source": "./",
       "strict": false,
       "skills": [

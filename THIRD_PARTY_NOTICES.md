@@ -4,6 +4,14 @@ THE FOLLOWING SETS FORTH ATTRIBUTION NOTICES FOR THIRD PARTY SOFTWARE THAT MAY B
 
 ---
 
+## **Talos Repository Adaptation**
+
+This catalog is maintained by Talos and is based on [anthropics/skills](https://github.com/anthropics/skills), with the inherited repository content at revision `57546260929473d4e0d1c1bb75297be2fdfa1949`. Talos rewrote the repository README and changed the marketplace identity, maintainer metadata, descriptions, and skill registrations. These changes do not transfer authorship of the upstream skills or replace their license terms.
+
+The existing `docx`, `pdf`, `pptx`, and `xlsx` license files contain restrictive Anthropic terms rather than Apache 2.0. This update preserves those files and does not establish authorization for their distribution or use with Talos. Check each skill's license and bundled-component notices separately; do not infer a repository-wide license.
+
+---
+
 ## **Google Gemini DemoLab (Apache License 2.0)**
 
 The `deep-research` and `gemini-frontend-design` skills are authored by Google Gemini and imported from [google-gemini/demolab](https://github.com/google-gemini/demolab) at revision [`6a5e364114af46a31afd64f833a41e3d83271da6`](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6).

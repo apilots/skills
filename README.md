@@ -25,13 +25,13 @@ When names collide, qualify the skill as `name@marketplace` using the source dis
 
 ## Catalog and migration
 
-All 19 skills live in [skills](./skills), each with its own `SKILL.md`, resources, and license. Existing names remain stable except that `claude-api` is replaced by [talos-api](./skills/talos-api), which covers Talos APIs and Rust/TypeScript SDKs. Remove the old installation and install `talos-api` if migrating; changing a source does not replace an already installed skill automatically.
+All 19 skills live in [skills](./skills), each with its own `SKILL.md`, `agents/talos.yaml` display metadata, resources, and license. Existing names remain stable except that `claude-api` is replaced by [talos-api](./skills/talos-api), which covers Talos APIs and Rust/TypeScript SDKs. Remove the old installation and install `talos-api` if migrating; changing a source does not replace an already installed skill automatically.
 
 The [Word](./skills/docx), [PDF](./skills/pdf), [PowerPoint](./skills/pptx), and [Excel](./skills/xlsx) skills are independently written replacements using open tools. The old restricted scripts and templates are removed. These replacements cover common workflows and explicit verification limits, rather than claiming compatibility with every feature of the previous implementations.
 
 The research and frontend skills originate from [Google Gemini DemoLab](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6). Their Talos adaptations preserve Google Gemini authorship and the original license. Upstream performance claims are not Talos evaluation results.
 
-See [Talos adaptation notes](./TALOS_ADAPTATION.md) for scope, CLI behavior, source revisions, and migration details. The [marketplace manifest](./.claude-plugin/marketplace.json) retains its interoperable file location and declares `talos-skills` version `2.0.0`; its plugin groups are `document-skills`, `example-skills`, and `talos-api`. Talos discovers individual skill directories.
+See [Talos adaptation notes](./TALOS_ADAPTATION.md) for scope, CLI behavior, source revisions, and migration details. Talos discovers individual `skills/<name>/SKILL.md` directories and reads native display metadata from `agents/talos.yaml`. No repository-wide compatibility manifest or plugin collection registration is required.
 
 ## Licensing and attribution
 
@@ -41,9 +41,9 @@ Talos adaptations identify the changed upstream files. Independently written ski
 
 ## Contribute and validate
 
-Start from [template/SKILL.md](./template/SKILL.md) and the [specification reference](./spec). Use English in code and documentation. Include a precise name and description, keep a skill self-contained, and reference only tools and destinations that actually exist. Never mechanically rename a third-party API or license holder.
+Start from [template/SKILL.md](./template/SKILL.md), [template/agents/talos.yaml](./template/agents/talos.yaml), and the [specification reference](./spec). Use English in code and documentation. Include a precise name and description, keep a skill self-contained, and reference only tools and destinations that actually exist. Never mechanically rename a third-party API or license holder.
 
-Record upstream revisions and mark modifications for adapted skills. Use independently authored implementations when an upstream license does not grant the required rights. Register each skill once in the marketplace manifest.
+Record upstream revisions and mark modifications for adapted skills. Use independently authored implementations when an upstream license does not grant the required rights. Use a unique skill directory and frontmatter name. Put `display_name` and `short_description` at the top level of `agents/talos.yaml`, using the exact keys supported by the Talos loader. Preserve upstream author and source fields in the skill; UI labels do not replace attribution.
 
 The metadata validator requires PyYAML:
 

@@ -1,0 +1,3 @@
+display_name: PDF Workflows in Talos
+short_description: Read, create, merge, split, and inspect PDF files in Talos using
+  pypdf, pdfplumber, ReportLab, and...

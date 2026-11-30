@@ -1,17 +1,17 @@
 {
-  "name": "anthropic-agent-skills",
+  "name": "talos-skills",
   "owner": {
-    "name": "Keith Lazuka",
-    "email": "klazuka@anthropic.com"
+    "name": "Talos",
+    "url": "https://github.com/apilots"
   },
   "metadata": {
-    "description": "Anthropic example skills",
-    "version": "1.0.0"
+    "description": "Talos adaptation of the Anthropic skills marketplace with per-skill upstream licenses",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "document-skills",
-      "description": "Collection of document processing suite including Excel, Word, PowerPoint, and PDF capabilities",
+      "description": "Upstream document skills for Excel, Word, PowerPoint, and PDF under restrictive Anthropic terms; separate authorization is required for redistribution",
       "source": "./",
       "strict": false,
       "skills": [
@@ -23,15 +23,17 @@
     },
     {
       "name": "example-skills",
-      "description": "Collection of example skills demonstrating various capabilities including skill creation, MCP building, visual design, algorithmic art, internal communications, web testing, artifact building, Slack GIFs, and theme styling",
+      "description": "Collection of example skills demonstrating various capabilities including skill creation, MCP building, deep research, visual design, algorithmic art, internal communications, web testing, artifact building, Slack GIFs, and theme styling",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/algorithmic-art",
         "./skills/brand-guidelines",
         "./skills/canvas-design",
+        "./skills/deep-research",
         "./skills/doc-coauthoring",
         "./skills/frontend-design",
+        "./skills/gemini-frontend-design",
         "./skills/internal-comms",
         "./skills/mcp-builder",
         "./skills/skill-creator",

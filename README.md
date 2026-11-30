@@ -1,96 +1,85 @@
-> **Note:** This repository contains Anthropic's implementation of skills for Claude. For information about the Agent Skills standard, see [agentskills.io](http://agentskills.io).
+# Talos Skills
 
-[![skills.sh](https://skills.sh/b/anthropics/skills)](https://skills.sh/anthropics/skills)
+The official skill catalog maintained by [Talos](https://github.com/apilots/talos). Skills are folders of task instructions, scripts, and supporting resources that an agent loads when relevant to a request. They follow the [Agent Skills standard](https://agentskills.io).
 
-# Skills
-Skills are folders of instructions, scripts, and resources that Claude loads dynamically to improve performance on specialized tasks. Skills teach Claude how to complete specific tasks in a repeatable way, whether that's creating documents with your company's brand guidelines, analyzing data using your organization's specific workflows, or automating personal tasks.
+> Talos adaptation: this repository overview and its installation instructions have been rewritten for Talos from the upstream Anthropic skills repository. Individual skill contents, author metadata, and license files retain their upstream terms and attribution.
 
-For more information, check out:
-- [What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)
-- [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude)
-- [How to create custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills)
-- [Equipping agents for the real world with Agent Skills](https://anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+## Use with Talos
 
-# About This Repository
+Open **Plugins** in Talos, select the intended Computer, and browse the **Skills** catalog. Inspect a skill's instructions and license before installing it. After installation, select it from the chat composer's `$` suggestions and describe the task.
 
-This repository contains skills that demonstrate what's possible with Claude's skills system. These skills range from creative applications (art, music, design) to technical tasks (testing web apps, MCP server generation) to enterprise workflows (communications, branding, etc.).
+From the CLI, first check the configured sources:
 
-Each skill is self-contained in its own folder with a `SKILL.md` file containing the instructions and metadata that Claude uses. Browse through these skills to get inspiration for your own skills or to understand different patterns and approaches.
-
-Many skills in this repo are open source (Apache 2.0). We've also included the document creation & editing skills that power [Claude's document capabilities](https://www.anthropic.com/news/create-files) under the hood in the [`skills/docx`](./skills/docx), [`skills/pdf`](./skills/pdf), [`skills/pptx`](./skills/pptx), and [`skills/xlsx`](./skills/xlsx) subfolders. These are source-available, not open source, but we wanted to share these with developers as a reference for more complex skills that are actively used in a production AI application.
-
-## Disclaimer
-
-**These skills are provided for demonstration and educational purposes only.** While some of these capabilities may be available in Claude, the implementations and behaviors you receive from Claude may differ from what is shown in these skills. These skills are meant to illustrate patterns and possibilities. Always test skills thoroughly in your own environment before relying on them for critical tasks.
-
-# Skill Sets
-- [./skills](./skills): Skill examples for Creative & Design, Development & Technical, Enterprise & Communication, and Document Skills
-- [./spec](./spec): The Agent Skills specification
-- [./template](./template): Skill template
-
-# Try in Claude Code, Claude.ai, and the API
-
-## Claude Code
-You can register this repository as a Claude Code Plugin marketplace by running the following command in Claude Code:
-```
-/plugin marketplace add anthropics/skills
+```sh
+talos plugin marketplace list
 ```
 
-Then, to install a specific set of skills:
-1. Select `Browse and install plugins`
-2. Select `anthropic-agent-skills`
-3. Select `document-skills` or `example-skills`
-4. Select `Install now`
+If this repository is not already configured, add it:
 
-Alternatively, directly install either Plugin via:
-```
-/plugin install document-skills@anthropic-agent-skills
-/plugin install example-skills@anthropic-agent-skills
+```sh
+talos plugin marketplace add https://github.com/apilots/skills --reference main
 ```
 
-After installing the plugin, you can use the skill by just mentioning it. For instance, if you install the `document-skills` plugin from the marketplace, you can ask Claude Code to do something like: "Use the PDF skill to extract the form fields from `path/to/some-file.pdf`"
+Install individual skills by their declared names:
 
-## Claude.ai
-
-These example skills are all already available to paid plans in Claude.ai. 
-
-To use any skill from this repository or upload custom skills, follow the instructions in [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude#h_a4222fa77b).
-
-## Claude API
-
-You can use Anthropic's pre-built skills, and upload custom skills, via the Claude API. See the [Skills API Quickstart](https://docs.claude.com/en/api/skills-guide#creating-a-skill) for more.
-
-# Creating a Basic Skill
-
-Skills are simple to create - just a folder with a `SKILL.md` file containing YAML frontmatter and instructions. You can use the **template-skill** in this repository as a starting point:
-
-```markdown
----
-name: my-skill-name
-description: A clear description of what this skill does and when to use it
----
-
-# My Skill Name
-
-[Add your instructions here that Claude will follow when this skill is active]
-
-## Examples
-- Example usage 1
-- Example usage 2
-
-## Guidelines
-- Guideline 1
-- Guideline 2
+```sh
+talos plugin skill add deep-research
+talos plugin skill add gemini-frontend-design
+talos plugin skill list
 ```
 
-The frontmatter requires only two fields:
-- `name` - A unique identifier for your skill (lowercase, hyphens for spaces)
-- `description` - A complete description of what the skill does and when to use it
+When a name appears in multiple sources, use `name@marketplace` with the display name or source ID shown by `talos plugin marketplace list`. Installation and availability belong to the selected Worker. See the [Talos plugin CLI reference](https://github.com/apilots/talos/blob/main/docs/reference/PLUGIN_CLI.md) for source refreshes, updates, and remote Workers.
 
-The markdown content below contains the instructions, examples, and guidelines that Claude will follow. For more details, see [How to create custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills).
+A skill supplies workflow guidance; it does not grant tool permissions. Some upstream instructions refer to tools or host features that may not be available in every Talos environment.
 
-# Partner Skills
+## Catalog
 
-Skills are a great way to teach Claude how to get better at using specific pieces of software. As we see awesome example skills from partners, we may highlight some of them here:
+- [skills](./skills): Skills for design, development, research, communication, and document workflows. Each skill has its own licensing conditions; see below.
+- [spec](./spec): Agent Skills specification reference.
+- [template](./template): Minimal skill template.
 
-- **Notion** - [Notion Skills for Claude](https://www.notion.so/notiondevs/Notion-Skills-for-Claude-28da4445d27180c7af1df7d8615723d0)
+### Gemini DemoLab skills
+
+The following skills are imported unchanged from [Google Gemini DemoLab](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6) at revision `6a5e364114af46a31afd64f833a41e3d83271da6`:
+
+| Skill | Description | License |
+| --- | --- | --- |
+| [deep-research](./skills/deep-research) | Conduct multi-agent research with primary-source verification and cited reports; use for broad surveys and complex comparisons. | [Apache 2.0](./skills/deep-research/LICENSE.txt) |
+| [gemini-frontend-design](./skills/gemini-frontend-design) | Design and build polished web interfaces with guidance on layout, typography, imagery, motion, and visual verification. | [Apache 2.0](./skills/gemini-frontend-design/LICENSE.txt) |
+
+These skills retain their upstream names, metadata, and instructions. DemoLab's frontend guidance was developed for Gemini models; its upstream evaluation results do not establish Talos performance.
+
+## Licensing and upstream attribution
+
+This catalog includes work from [Anthropic's skills repository](https://github.com/anthropics/skills) and [Google Gemini DemoLab](https://github.com/google-gemini/demolab). Talos maintains this catalog independently; inclusion does not imply endorsement by either upstream author. Original authorship, copyright notices, license texts, and third-party notices remain applicable.
+
+Licensing is per skill and bundled component. Many skills include Apache 2.0 licenses. Those licenses permit modification and redistribution subject to their conditions, including retaining the license and applicable notices and identifying modified files. They do not grant upstream trademark rights. No single Apache 2.0 license is asserted over the entire repository.
+
+The existing [docx](./skills/docx/LICENSE.txt), [pdf](./skills/pdf/LICENSE.txt), [pptx](./skills/pptx/LICENSE.txt), and [xlsx](./skills/xlsx/LICENSE.txt) license files contain restrictive Anthropic terms, including prohibitions on copying, derivative works, and redistribution. Their presence in this repository does not establish permission to distribute or use them with Talos. Separate authorization or independently licensed replacements are needed for that purpose. Their contents and licenses are preserved without modification in this update.
+
+Where a skill does not include an explicit license, confirm its licensing with the upstream rights holder before redistribution. Do not infer a grant from adjacent skills. See [Third-Party Notices](./THIRD_PARTY_NOTICES.md) for provenance and bundled-component notices.
+
+## Claude Code compatibility
+
+The repository also retains a Claude Code marketplace manifest. To register this Talos-maintained catalog and install its example collection:
+
+```text
+/plugin marketplace add apilots/skills
+/plugin install example-skills@talos-skills
+```
+
+The marketplace identity is now `talos-skills`; users of the previous `anthropic-agent-skills` identity should re-register this repository. Existing plugin names are retained. The document-skill collection remains subject to the restrictions above.
+
+## Add a skill
+
+Use [template/SKILL.md](./template/SKILL.md) as a starting point. Put each skill in `skills/<name>/SKILL.md` with YAML frontmatter containing a unique lowercase, hyphen-separated `name` and a description of what it does and when to use it. Keep supporting scripts and resources in that skill's directory.
+
+For imported skills, preserve the original license and attribution, record an immutable upstream revision, and mark any modified files. Register the skill in the appropriate collection in [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json) for Claude Code discovery; Talos discovers the individual skill directories.
+
+Run the repository's validator for each new or changed skill:
+
+```sh
+python3 skills/skill-creator/scripts/quick_validate.py skills/<name>
+```
+
+The validator requires PyYAML. Check that every marketplace path exists and that each new skill is registered once. Keep source code, comments, and documentation in English.

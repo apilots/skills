@@ -1,4 +1,4 @@
-# Talos adaptation: use a writable workspace output directory; original Anthropic license applies.
+# Talos adaptation: use a writable workspace output directory; original license applies.
 import os
 from pathlib import Path
 

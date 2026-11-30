@@ -1,6 +1,6 @@
 """Talos adaptation: evaluate configured MCP servers through the Talos CLI.
 
-Original upstream harness: Anthropic skills. The original Apache license applies.
+Adapted from the upstream evaluation harness. The original Apache license applies.
 """
 
 from __future__ import annotations

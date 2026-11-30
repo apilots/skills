@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Talos adaptation: report wording updated from the Anthropic upstream implementation; original license applies.
+# Talos adaptation: report wording updated from the upstream implementation; original license applies.
 """Generate an HTML report from run_loop.py output.
 
 Takes the JSON output from run_loop.py and generates a visual HTML report

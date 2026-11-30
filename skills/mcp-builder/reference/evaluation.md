@@ -1,4 +1,4 @@
-> Talos adaptation: clarified the upstream harness dependency; original Anthropic license and attribution remain applicable.
+> Talos adaptation: clarified the upstream harness dependency; original license and attribution remain applicable.
 
 # MCP Server Evaluation Guide
 
@@ -379,7 +379,7 @@ Remember to parallelize solving tasks to avoid running out of context, then accu
 
 # Running Evaluations in Talos
 
-This harness invokes `talos exec` against the caller's configured Talos environment. It uses Talos's own model routing, permission policy, and installed MCP plugins. It does not require an Anthropic SDK or provider-specific API key.
+This harness invokes `talos exec` against the caller's configured Talos environment. It uses Talos's own model routing, permission policy, and installed MCP plugins. Provider credentials are managed by Talos configuration.
 
 1. Install and configure Talos from https://talos.love and inspect `talos exec --help`.
 2. Configure the intended MCP server with `talos plugin mcp add --file <mcp.json>` when installation is requested. Use a test account and the intended Computer; the harness does not install or modify plugins.

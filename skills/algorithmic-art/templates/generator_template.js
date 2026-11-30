@@ -1,4 +1,4 @@
-// Talos adaptation of the Anthropic upstream template: light background updated; original license applies.
+// Talos adaptation of the upstream template: light background updated; original license applies.
 /**
  * ═══════════════════════════════════════════════════════════════════════════
  *                  P5.JS GENERATIVE ART - BEST PRACTICES

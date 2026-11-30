@@ -4,7 +4,7 @@ description: Creating algorithmic art using p5.js with seeded randomness and int
 license: Complete terms in LICENSE.txt
 ---
 
-> Talos adaptation: host-specific instructions updated from the Anthropic upstream skill; original license and attribution remain applicable.
+> Talos adaptation: host-specific instructions updated from the upstream skill; original license and attribution remain applicable.
 
 
 Algorithmic philosophies are computational aesthetic movements that are then expressed through code. Output .md files (philosophy), .html files (interactive viewer), and .js files (generative algorithms).

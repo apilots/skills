@@ -4,7 +4,7 @@ description: Toolkit for styling artifacts with a theme. These artifacts can be 
 license: Complete terms in LICENSE.txt
 ---
 
-> Talos adaptation of the Anthropic upstream skill: execution guidance added for the selected Worker. Original license and attribution remain applicable.
+> Talos adaptation of the upstream skill: execution guidance added for the selected Worker. Original license and attribution remain applicable.
 
 
 # Theme Factory Skill

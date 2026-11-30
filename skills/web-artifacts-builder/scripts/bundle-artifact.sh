@@ -1,5 +1,5 @@
 #!/bin/bash
-# Talos adaptation: delivery instructions updated; original Anthropic license applies.
+# Talos adaptation: delivery instructions updated; original license applies.
 set -e
 
 echo "📦 Bundling React app to single HTML artifact..."

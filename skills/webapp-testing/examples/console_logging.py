@@ -1,4 +1,4 @@
-# Talos adaptation: use a writable workspace output directory; original Anthropic license applies.
+# Talos adaptation: use a writable workspace output directory; original license applies.
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright

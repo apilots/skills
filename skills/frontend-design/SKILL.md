@@ -4,7 +4,7 @@ description: Guidance for distinctive, intentional visual design when building n
 license: Complete terms in LICENSE.txt
 ---
 
-> Talos adaptation of the Anthropic upstream skill: execution guidance added for the selected Worker. Original license and attribution remain applicable.
+> Talos adaptation of the upstream skill: execution guidance added for the selected Worker. Original license and attribution remain applicable.
 
 # Frontend Design
 

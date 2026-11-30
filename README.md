@@ -39,6 +39,8 @@ Every current skill includes an Apache 2.0 license. Original notices and [third-
 
 Talos adaptations identify the changed upstream files. Independently written skills identify Talos contributors as their author. Upstream copyright notices and origins are preserved; inclusion does not imply upstream endorsement or grant trademark rights. The replaced restricted document materials remain in Git history, so their historic terms still matter if checking out or distributing older revisions.
 
+Imported skills include a `NOTICE.md` with upstream authorship and immutable source links. These notices and license files ship with skill archives but are separate from runtime instructions. Talos discovery injects catalog summaries; explicit selection loads `SKILL.md`. It does not automatically inject repository history, attribution notices, or license texts. Explicitly reading those files remains possible when requested.
+
 ## Contribute and validate
 
 Start from [template/SKILL.md](./template/SKILL.md), [template/agents/talos.yaml](./template/agents/talos.yaml), and the [specification reference](./spec). Use English in code and documentation. Include a precise name and description, keep a skill self-contained, and reference only tools and destinations that actually exist. Never mechanically rename a third-party API or license holder.
@@ -49,6 +51,7 @@ The metadata validator requires PyYAML:
 
 ```sh
 uv run --with pyyaml python skills/skill-creator/scripts/quick_validate.py skills/<name>
+uv run --with pyyaml python -m unittest discover -s tests -v
 uv run --with pyyaml python -m unittest discover -s skills/skill-creator/tests -v
 python3 -m unittest discover -s skills/mcp-builder/scripts -p test_evaluation.py -v
 ```

@@ -1,17 +1,19 @@
 ---
 name: web-artifacts-builder
-description: Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.
+description: Suite of tools for creating elaborate, multi-component HTML deliverables in Talos using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.
 license: Complete terms in LICENSE.txt
 ---
 
+> Talos adaptation: host-specific instructions updated from the Anthropic upstream skill; original license and attribution remain applicable.
+
 # Web Artifacts Builder
 
-To build powerful frontend claude.ai artifacts, follow these steps:
+To build frontend HTML deliverables in the selected Talos Worker workspace, follow these steps:
 1. Initialize the frontend repo using `scripts/init-artifact.sh`
 2. Develop your artifact by editing the generated code
 3. Bundle all code into a single HTML file using `scripts/bundle-artifact.sh`
-4. Display artifact to user
-5. (Optional) Test the artifact
+4. Verify the generated file
+5. Share its workspace path and offer a preview when available
 
 **Stack**: React 18 + TypeScript + Vite + Parcel (bundling) + Tailwind CSS + shadcn/ui
 
@@ -40,7 +42,7 @@ This creates a fully configured project with:
 
 ### Step 2: Develop Your Artifact
 
-To build the artifact, edit the generated files. See **Common Development Tasks** below for guidance.
+Develop the generated React application using its existing package scripts and components.
 
 ### Step 3: Bundle to Single HTML File
 
@@ -49,7 +51,7 @@ To bundle the React app into a single HTML artifact:
 bash scripts/bundle-artifact.sh
 ```
 
-This creates `bundle.html` - a self-contained artifact with all JavaScript, CSS, and dependencies inlined. This file can be directly shared in Claude conversations as an artifact.
+This creates `bundle.html` - a self-contained artifact with all JavaScript, CSS, and dependencies inlined. Save this file in the selected Worker workspace and return its path in the Talos conversation.
 
 **Requirements**: Your project must have an `index.html` in the root directory.
 
@@ -61,14 +63,15 @@ This creates `bundle.html` - a self-contained artifact with all JavaScript, CSS,
 
 ### Step 4: Share Artifact with User
 
-Finally, share the bundled HTML file in conversation with the user so they can view it as an artifact.
+Return the generated file path in the Talos conversation. Use a file preview or download capability when it is available in the current client; otherwise provide the path and browser-opening instructions. Check the current client's HTML preview support before promising an inline renderer.
 
-### Step 5: Testing/Visualizing the Artifact (Optional)
+### Verification before delivery
 
-Note: This is a completely optional step. Only perform if necessary or requested.
-
-To test/visualize the artifact, use available tools (including other Skills or built-in tools like Playwright or Puppeteer). In general, avoid testing the artifact upfront as it adds latency between the request and when the finished artifact can be seen. Test later, after presenting the artifact, if requested or if issues arise.
+Confirm that bundling succeeded and the output file exists. When browser tools are available, open the result and check its main interaction and layout before delivery. Report any unavailable verification instead of claiming the page was previewed.
 
 ## Reference
 
 - **shadcn/ui components**: https://ui.shadcn.com/docs/components
+## Talos environment
+
+Run this workflow in the selected Talos Worker workspace using the tools actually available in the session. Return generated file paths and use preview/download capabilities only when supported. Follow the user's requested language and destination. Product: https://talos.love; online client: https://agent.talos.love; documentation: https://docs.talos.love/.

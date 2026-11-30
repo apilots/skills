@@ -4,9 +4,13 @@ description: Design and build polished websites and web apps tailored to the bri
 license: Apache-2.0
 metadata:
   author: Google Gemini
-  origin: gemini-original
+  origin: gemini-derived
+  adapted-by: Talos contributors
+  upstream-revision: "6a5e364114af46a31afd64f833a41e3d83271da6"
   version: "1.0.0"
 ---
+
+> Talos adaptation of the Google Gemini upstream skill: execution guidance added for the selected Worker. Original license and attribution remain applicable.
 
 # Gemini Frontend Design
 
@@ -243,3 +247,7 @@ finishing.
         hierarchy all the way to the footer, and zero horizontal overflow or
         clipped display words on desktop and mobile. Apply any fixes in a single
         focused pass.
+
+## Talos environment
+
+Run this workflow in the selected Talos Worker workspace using the tools actually available in the session. Return generated file paths and use preview/download capabilities only when supported. Follow the user's requested language and destination. Product: https://talos.love; online client: https://agent.talos.love; documentation: https://docs.talos.love/.

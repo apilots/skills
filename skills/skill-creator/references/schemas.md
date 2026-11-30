@@ -1,3 +1,5 @@
+> Talos adaptation: recommendation semantics and model identifier updated from the Anthropic upstream schema; original license applies.
+
 # JSON Schemas
 
 This document defines the JSON schemas used by skill-creator.
@@ -225,7 +227,7 @@ Output from Benchmark mode. Located at `benchmarks/<timestamp>/benchmark.json`.
   "metadata": {
     "skill_name": "pdf",
     "skill_path": "/path/to/pdf",
-    "executor_model": "claude-sonnet-4-20250514",
+    "executor_model": "provider:model",
     "analyzer_model": "most-capable-model",
     "timestamp": "2026-01-15T10:30:00Z",
     "evals_run": [1, 2, 3],
@@ -428,3 +430,7 @@ Output from post-hoc analyzer. Located at `<grading-dir>/analysis.json`.
   }
 }
 ```
+
+## Talos recommendation evaluation
+
+The description evaluator emits `metric: description_recommendation` and a separate `explicit_loading` object with `verified` and `method`. Legacy `should_trigger`, `triggers`, and `trigger_rate` fields refer to recommendation labels, counts, and rates in this harness. They are not measurements of automatic native invocation or task quality. A failed explicit-loading check or CLI error aborts scoring.

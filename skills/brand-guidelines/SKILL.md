@@ -1,73 +1,48 @@
 ---
 name: brand-guidelines
-description: Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.
+description: Apply the Talos website palette and typography to Talos-branded documents, presentations, and interfaces. Use when the user requests Talos branding or an artifact for Talos; preserve another project's existing or explicitly requested identity.
 license: Complete terms in LICENSE.txt
 ---
 
-# Anthropic Brand Styling
+> Talos adaptation of the Anthropic upstream brand-guidelines skill: brand guidance replaced with verified Talos website tokens. The original license and attribution remain applicable.
 
-## Overview
+# Talos Brand Styling
 
-To access Anthropic's official brand identity and style resources, use this skill.
+Use these tokens for Talos-branded work. Do not apply Talos branding to unrelated client work unless requested.
 
-**Keywords**: branding, corporate identity, visual identity, post-processing, styling, brand colors, typography, Anthropic brand, visual formatting, visual design
+## Source and scope
 
-## Brand Guidelines
+The palette and typefaces below come from [Talos website styles](https://github.com/apilots/talos-official/blob/87caea9b48dcb2a59b6542935e936b1f6381657e/src/styles.css). They describe that website's visual identity, rather than a claim that every Talos product surface uses the same tokens. When editing an existing Talos surface, prefer its current design system.
 
-### Colors
+## Colors
 
-**Main Colors:**
+| Role | Light theme | Dark theme |
+| --- | --- | --- |
+| Background | `#f5f8fb` | `#090a08` |
+| Main text | `#1d3042` | `#f5efe3` |
+| Strong text | `#102336` | `#fff6e7` |
+| Muted text | `#556b7c` | `#a9a28f` |
+| Primary accent | `#2a69b5` | `#c58b4a` |
+| Soft accent | `#6f9fcb` | `#e0b36f` |
+| Teal accent | `#1f7375` | `#63bda3` |
+| Alternate section | `#e7f0f6` | `#12130f` |
 
-- Dark: `#141413` - Primary text and dark backgrounds
-- Light: `#faf9f5` - Light backgrounds and text on dark
-- Mid Gray: `#b0aea5` - Secondary elements
-- Light Gray: `#e8e6dc` - Subtle backgrounds
+Use the primary accent for emphasis and actions, and teal sparingly for secondary emphasis. Soft accents are not body-text colors; verify contrast against the actual background. Preserve semantic status colors when working in an existing application.
 
-**Accent Colors:**
+## Typography
 
-- Orange: `#d97757` - Primary accent
-- Blue: `#6a9bcc` - Secondary accent
-- Green: `#788c5d` - Tertiary accent
+- **Body and controls**: IBM Plex Sans, with a system sans-serif fallback.
+- **Display headings**: Cormorant Garamond, with a serif fallback.
+- **Code and technical data**: IBM Plex Mono, with a monospace fallback, when needed.
 
-### Typography
+Use installed fonts for documents and presentations, or load web fonts through the project's existing asset strategy. If a typeface is unavailable, use the fallback and disclose a material visual difference. Do not assume fonts are preinstalled on a Worker.
 
-- **Headings**: Poppins (with Arial fallback)
-- **Body Text**: Lora (with Georgia fallback)
-- **Note**: Fonts should be pre-installed in your environment for best results
+## Applying the style
 
-## Features
+Keep spacing, hierarchy, and responsive behavior consistent with the target artifact. Check text contrast, visible keyboard focus for interactive output, and reduced-motion preferences when motion is present.
 
-### Smart Font Application
+Retain the original author's license and copyright notices in source files. Talos styling does not imply that Talos authored or endorses an upstream skill or third-party component.
 
-- Applies Poppins font to headings (24pt and larger)
-- Applies Lora font to body text
-- Automatically falls back to Arial/Georgia if custom fonts unavailable
-- Preserves readability across all systems
+## Talos environment
 
-### Text Styling
-
-- Headings (24pt+): Poppins font
-- Body text: Lora font
-- Smart color selection based on background
-- Preserves text hierarchy and formatting
-
-### Shape and Accent Colors
-
-- Non-text shapes use accent colors
-- Cycles through orange, blue, and green accents
-- Maintains visual interest while staying on-brand
-
-## Technical Details
-
-### Font Management
-
-- Uses system-installed Poppins and Lora fonts when available
-- Provides automatic fallback to Arial (headings) and Georgia (body)
-- No font installation required - works with existing system fonts
-- For best results, pre-install Poppins and Lora fonts in your environment
-
-### Color Application
-
-- Uses RGB color values for precise brand matching
-- Applied via python-pptx's RGBColor class
-- Maintains color fidelity across different systems
+Run this workflow in the selected Talos Worker workspace using the tools actually available in the session. Return generated file paths and use preview/download capabilities only when supported. Follow the user's requested language and destination. Product: https://talos.love; online client: https://agent.talos.love; documentation: https://docs.talos.love/.

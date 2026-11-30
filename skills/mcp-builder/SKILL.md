@@ -4,6 +4,8 @@ description: Guide for creating high-quality MCP (Model Context Protocol) server
 license: Complete terms in LICENSE.txt
 ---
 
+> Talos adaptation: clarified the optional upstream evaluation harness; original Anthropic license and attribution remain applicable.
+
 # MCP Server Development Guide
 
 ## Overview
@@ -150,6 +152,8 @@ See language-specific guides for detailed testing approaches and quality checkli
 
 ### Phase 4: Create Evaluations
 
+The bundled evaluation harness invokes `talos exec` with canonical transcript exports. Configure the intended MCP plugin and model in Talos before running it; it does not install plugins, supply provider-specific credentials, or bypass permissions. See the evaluation guide for its current arguments.
+
 After implementing your MCP server, create comprehensive evaluations to test its effectiveness.
 
 **Load [✅ Evaluation Guide](./reference/evaluation.md) for complete evaluation guidelines.**
@@ -234,3 +238,7 @@ Load these resources as needed during development:
   - XML format specifications
   - Example questions and answers
   - Running an evaluation with the provided scripts
+
+## Talos environment
+
+Run this workflow in the selected Talos Worker workspace using the tools actually available in the session. Return generated file paths and use preview/download capabilities only when supported. Follow the user's requested language and destination. Product: https://talos.love; online client: https://agent.talos.love; documentation: https://docs.talos.love/.

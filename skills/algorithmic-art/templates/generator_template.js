@@ -1,3 +1,4 @@
+// Talos adaptation of the Anthropic upstream template: light background updated; original license applies.
 /**
  * ═══════════════════════════════════════════════════════════════════════════
  *                  P5.JS GENERATIVE ART - BEST PRACTICES
@@ -181,7 +182,7 @@ function regenerate() {
 
 // Drawing with transparency for trails/fading
 function fadeBackground(opacity) {
-    fill(250, 249, 245, opacity); // Anthropic light with alpha
+    fill(245, 248, 251, opacity); // Talos light background with alpha
     noStroke();
     rect(0, 0, width, height);
 }

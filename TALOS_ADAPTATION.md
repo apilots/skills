@@ -39,4 +39,6 @@ The compatibility marketplace directory has been removed. Talos scans `skills/<n
 
 ## Verification boundaries
 
+Runtime instructions and distribution notices have separate roles. Each imported skill's `NOTICE.md` preserves its original author, source repository, immutable revision, and license reference. Native discovery and explicit loading do not inject those files automatically: summaries use catalog metadata, and selected skills load `SKILL.md`. The runtime instruction/resource surfaces are checked for legacy host references; the packaged notices and original licenses are checked separately. This boundary covers this catalog, not unrelated user-installed skills or explicitly requested reads of legal and historical files.
+
 Metadata validation checks structure, not task quality. Document examples verify creation and reopening with open libraries. Rendering, OCR, formula recalculation, macros, tracked changes, and complex layout fidelity need the corresponding tools and task-specific checks. The TypeScript SDK is a Talos source-workspace package in the inspected revision; do not assume an npm release exists.

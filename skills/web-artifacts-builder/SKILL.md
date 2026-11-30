@@ -4,7 +4,7 @@ description: Suite of tools for creating elaborate, multi-component HTML deliver
 license: Complete terms in LICENSE.txt
 ---
 
-> Talos adaptation: host-specific instructions updated from the Anthropic upstream skill; original license and attribution remain applicable.
+> Talos adaptation: host-specific instructions updated from the upstream skill; original license and attribution remain applicable.
 
 # Web Artifacts Builder
 

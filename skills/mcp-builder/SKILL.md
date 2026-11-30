@@ -4,7 +4,7 @@ description: Guide for creating high-quality MCP (Model Context Protocol) server
 license: Complete terms in LICENSE.txt
 ---
 
-> Talos adaptation: clarified the optional upstream evaluation harness; original Anthropic license and attribution remain applicable.
+> Talos adaptation: clarified the optional upstream evaluation harness; original license and attribution remain applicable.
 
 # MCP Server Development Guide
 

@@ -1,4 +1,4 @@
-> Talos adaptation: recommendation semantics and model identifier updated from the Anthropic upstream schema; original license applies.
+> Talos adaptation: recommendation semantics and model identifier updated from the upstream schema; original license applies.
 
 # JSON Schemas
 

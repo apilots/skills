@@ -4,7 +4,7 @@ description: Apply the Talos website palette and typography to Talos-branded doc
 license: Complete terms in LICENSE.txt
 ---
 
-> Talos adaptation of the Anthropic upstream brand-guidelines skill: brand guidance replaced with verified Talos website tokens. The original license and attribution remain applicable.
+> Talos adaptation of the upstream brand-guidelines skill: brand guidance replaced with verified Talos website tokens. The original license and attribution remain applicable.
 
 # Talos Brand Styling
 

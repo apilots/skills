@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Talos adaptation of the Anthropic upstream optimization loop.
+"""Talos adaptation of the upstream optimization loop.
 
 Run the eval + improve loop until all pass or max iterations reached.
 

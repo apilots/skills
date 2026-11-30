@@ -4,6 +4,17 @@ THE FOLLOWING SETS FORTH ATTRIBUTION NOTICES FOR THIRD PARTY SOFTWARE THAT MAY B
 
 ---
 
+## **Google Gemini DemoLab (Apache License 2.0)**
+
+The `deep-research` and `gemini-frontend-design` skills are authored by Google Gemini and imported from [google-gemini/demolab](https://github.com/google-gemini/demolab) at revision [`6a5e364114af46a31afd64f833a41e3d83271da6`](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6).
+
+Both `SKILL.md` files are reproduced without modification. A verbatim copy of the upstream Apache 2.0 license is included with each skill:
+
+- [deep-research license](./skills/deep-research/LICENSE.txt)
+- [gemini-frontend-design license](./skills/gemini-frontend-design/LICENSE.txt)
+
+---
+
 ## **BSD 2-Clause License**
 
 The following components are licensed under BSD 2-Clause License reproduced below:

@@ -28,6 +28,17 @@ Many skills in this repo are open source (Apache 2.0). We've also included the d
 - [./spec](./spec): The Agent Skills specification
 - [./template](./template): Skill template
 
+## Gemini DemoLab Skills
+
+The following skills are imported unchanged from [Google Gemini DemoLab](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6) at revision `6a5e364114af46a31afd64f833a41e3d83271da6` and included in the `example-skills` plugin:
+
+| Skill | Description | License |
+| --- | --- | --- |
+| [deep-research](./skills/deep-research) | Conduct multi-agent research with primary-source verification and cited reports; use for broad surveys and complex comparisons. | [Apache 2.0](./skills/deep-research/LICENSE.txt) |
+| [gemini-frontend-design](./skills/gemini-frontend-design) | Design and build polished web interfaces with guidance on layout, typography, imagery, motion, and visual verification. | [Apache 2.0](./skills/gemini-frontend-design/LICENSE.txt) |
+
+These skills retain their upstream names, metadata, and instructions. DemoLab's frontend guidance was developed for Gemini models; results may vary with other models. See [Third-Party Notices](./THIRD_PARTY_NOTICES.md) for provenance and licensing.
+
 # Try in Claude Code, Claude.ai, and the API
 
 ## Claude Code

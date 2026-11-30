@@ -6,17 +6,17 @@ THE FOLLOWING SETS FORTH ATTRIBUTION NOTICES FOR THIRD PARTY SOFTWARE THAT MAY B
 
 ## **Talos Repository Adaptation**
 
-This catalog is maintained by Talos and is based on [anthropics/skills](https://github.com/anthropics/skills), with the inherited repository content at revision `57546260929473d4e0d1c1bb75297be2fdfa1949`. Talos rewrote the repository README and changed the marketplace identity, maintainer metadata, descriptions, and skill registrations. These changes do not transfer authorship of the upstream skills or replace their license terms.
+This catalog is maintained by Talos and is based on [anthropics/skills](https://github.com/anthropics/skills), with inherited content at revision `57546260929473d4e0d1c1bb75297be2fdfa1949`. Adapted upstream files identify their changes. Original authorship, copyright notices, and applicable Apache 2.0 licenses are retained.
 
-The existing `docx`, `pdf`, `pptx`, and `xlsx` license files contain restrictive Anthropic terms rather than Apache 2.0. This update preserves those files and does not establish authorization for their distribution or use with Talos. Check each skill's license and bundled-component notices separately; do not infer a repository-wide license.
+The previous restricted `docx`, `pdf`, `pptx`, and `xlsx` implementations, their scripts, and their templates have been removed from the current tree and replaced with independently written Talos skills. The previous `claude-api` bundle has been replaced with an independently written `talos-api` skill. Document coauthoring has also been independently rewritten with an explicit license. These new skills identify Talos contributors as their author and include Apache 2.0 license files. This does not change the licenses of earlier Git revisions or relicense removed materials.
+
+See [Talos adaptation notes](./TALOS_ADAPTATION.md) for source revisions, migration details, and current feature limits. The bundled-component notices below remain applicable to the components actually used.
 
 ---
 
 ## **Google Gemini DemoLab (Apache License 2.0)**
 
-The `deep-research` and `gemini-frontend-design` skills are authored by Google Gemini and imported from [google-gemini/demolab](https://github.com/google-gemini/demolab) at revision [`6a5e364114af46a31afd64f833a41e3d83271da6`](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6).
-
-Both `SKILL.md` files are reproduced without modification. A verbatim copy of the upstream Apache 2.0 license is included with each skill:
+The `deep-research` and `gemini-frontend-design` skills originate from [google-gemini/demolab](https://github.com/google-gemini/demolab) at revision [`6a5e364114af46a31afd64f833a41e3d83271da6`](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6). Google Gemini authorship and the original Apache 2.0 licenses are retained. Talos adaptations identify execution-environment changes in each `SKILL.md` and its metadata.
 
 - [deep-research license](./skills/deep-research/LICENSE.txt)
 - [gemini-frontend-design license](./skills/gemini-frontend-design/LICENSE.txt)

@@ -4,6 +4,8 @@ description: Knowledge and utilities for creating animated GIFs optimized for Sl
 license: Complete terms in LICENSE.txt
 ---
 
+> Talos adaptation of the Anthropic upstream skill: execution guidance added for the selected Worker. Original license and attribution remain applicable.
+
 # Slack GIF Creator
 
 A toolkit providing utilities and knowledge for creating animated GIFs optimized for Slack.
@@ -252,3 +254,7 @@ Be creative! Combine concepts (bouncing + rotating, pulsing + sliding, etc.) and
 ```bash
 pip install pillow imageio numpy
 ```
+
+## Talos environment
+
+Run this workflow in the selected Talos Worker workspace using the tools actually available in the session. Return generated file paths and use preview/download capabilities only when supported. Follow the user's requested language and destination. Product: https://talos.love; online client: https://agent.talos.love; documentation: https://docs.talos.love/.

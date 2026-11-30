@@ -4,6 +4,8 @@ description: Toolkit for interacting with and testing local web applications usi
 license: Complete terms in LICENSE.txt
 ---
 
+> Talos adaptation of the Anthropic upstream skill: execution guidance added for the selected Worker. Original license and attribution remain applicable.
+
 # Web Application Testing
 
 To test local web applications, write native Python Playwright scripts.
@@ -94,3 +96,6 @@ with sync_playwright() as p:
   - `element_discovery.py` - Discovering buttons, links, and inputs on a page
   - `static_html_automation.py` - Using file:// URLs for local HTML
   - `console_logging.py` - Capturing console logs during automation
+## Talos environment
+
+Run this workflow in the selected Talos Worker workspace using the tools actually available in the session. Return generated file paths and use preview/download capabilities only when supported. Follow the user's requested language and destination. Product: https://talos.love; online client: https://agent.talos.love; documentation: https://docs.talos.love/.

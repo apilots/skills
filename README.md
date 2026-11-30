@@ -1,85 +1,56 @@
 # Talos Skills
 
-The official skill catalog maintained by [Talos](https://github.com/apilots/talos). Skills are folders of task instructions, scripts, and supporting resources that an agent loads when relevant to a request. They follow the [Agent Skills standard](https://agentskills.io).
+The official skill catalog maintained by [Talos](https://talos.love). All skills target Talos sessions and the selected Worker environment. They follow the [Agent Skills standard](https://agentskills.io).
 
-> Talos adaptation: this repository overview and its installation instructions have been rewritten for Talos from the upstream Anthropic skills repository. Individual skill contents, author metadata, and license files retain their upstream terms and attribution.
+- Product and downloads: [talos.love](https://talos.love)
+- Online workspace: [agent.talos.love](https://agent.talos.love)
+- Documentation: [docs.talos.love](https://docs.talos.love/)
+- API/SDK source: [apilots/talos](https://github.com/apilots/talos)
 
-## Use with Talos
+## Install and use
 
-Open **Plugins** in Talos, select the intended Computer, and browse the **Skills** catalog. Inspect a skill's instructions and license before installing it. After installation, select it from the chat composer's `$` suggestions and describe the task.
+Open **Plugins** in Talos, choose the intended Computer, and inspect a skill before installing it. Select an installed skill from the chat composer's `$` suggestions and describe the task.
 
-From the CLI, first check the configured sources:
-
-```sh
-talos plugin marketplace list
-```
-
-If this repository is not already configured, add it:
+Check `talos plugin marketplace list` first. If this repository is not configured, add it, then install individual skills:
 
 ```sh
 talos plugin marketplace add https://github.com/apilots/skills --reference main
-```
-
-Install individual skills by their declared names:
-
-```sh
 talos plugin skill add deep-research
 talos plugin skill add gemini-frontend-design
+talos plugin skill add talos-api
 talos plugin skill list
 ```
 
-When a name appears in multiple sources, use `name@marketplace` with the display name or source ID shown by `talos plugin marketplace list`. Installation and availability belong to the selected Worker. See the [Talos plugin CLI reference](https://github.com/apilots/talos/blob/main/docs/reference/PLUGIN_CLI.md) for source refreshes, updates, and remote Workers.
+When names collide, qualify the skill as `name@marketplace` using the source display name or ID from `talos plugin marketplace list`. Availability and execution belong to the selected Worker. See the [Skills guide](https://docs.talos.love/guides/skills/) and [CLI reference](https://docs.talos.love/reference/cli/).
 
-A skill supplies workflow guidance; it does not grant tool permissions. Some upstream instructions refer to tools or host features that may not be available in every Talos environment.
+## Catalog and migration
 
-## Catalog
+All 19 skills live in [skills](./skills), each with its own `SKILL.md`, resources, and license. Existing names remain stable except that `claude-api` is replaced by [talos-api](./skills/talos-api), which covers Talos APIs and Rust/TypeScript SDKs. Remove the old installation and install `talos-api` if migrating; changing a source does not replace an already installed skill automatically.
 
-- [skills](./skills): Skills for design, development, research, communication, and document workflows. Each skill has its own licensing conditions; see below.
-- [spec](./spec): Agent Skills specification reference.
-- [template](./template): Minimal skill template.
+The [Word](./skills/docx), [PDF](./skills/pdf), [PowerPoint](./skills/pptx), and [Excel](./skills/xlsx) skills are independently written replacements using open tools. The old restricted scripts and templates are removed. These replacements cover common workflows and explicit verification limits, rather than claiming compatibility with every feature of the previous implementations.
 
-### Gemini DemoLab skills
+The research and frontend skills originate from [Google Gemini DemoLab](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6). Their Talos adaptations preserve Google Gemini authorship and the original license. Upstream performance claims are not Talos evaluation results.
 
-The following skills are imported unchanged from [Google Gemini DemoLab](https://github.com/google-gemini/demolab/tree/6a5e364114af46a31afd64f833a41e3d83271da6) at revision `6a5e364114af46a31afd64f833a41e3d83271da6`:
+See [Talos adaptation notes](./TALOS_ADAPTATION.md) for scope, CLI behavior, source revisions, and migration details. The [marketplace manifest](./.claude-plugin/marketplace.json) retains its interoperable file location and declares `talos-skills` version `2.0.0`; its plugin groups are `document-skills`, `example-skills`, and `talos-api`. Talos discovers individual skill directories.
 
-| Skill | Description | License |
-| --- | --- | --- |
-| [deep-research](./skills/deep-research) | Conduct multi-agent research with primary-source verification and cited reports; use for broad surveys and complex comparisons. | [Apache 2.0](./skills/deep-research/LICENSE.txt) |
-| [gemini-frontend-design](./skills/gemini-frontend-design) | Design and build polished web interfaces with guidance on layout, typography, imagery, motion, and visual verification. | [Apache 2.0](./skills/gemini-frontend-design/LICENSE.txt) |
+## Licensing and attribution
 
-These skills retain their upstream names, metadata, and instructions. DemoLab's frontend guidance was developed for Gemini models; its upstream evaluation results do not establish Talos performance.
+Every current skill includes an Apache 2.0 license. Original notices and [third-party notices](./THIRD_PARTY_NOTICES.md) remain applicable. Bundled libraries, fonts, and assets retain their own terms; this is not a blanket license for every third-party component.
 
-## Licensing and upstream attribution
+Talos adaptations identify the changed upstream files. Independently written skills identify Talos contributors as their author. Upstream copyright notices and origins are preserved; inclusion does not imply upstream endorsement or grant trademark rights. The replaced restricted document materials remain in Git history, so their historic terms still matter if checking out or distributing older revisions.
 
-This catalog includes work from [Anthropic's skills repository](https://github.com/anthropics/skills) and [Google Gemini DemoLab](https://github.com/google-gemini/demolab). Talos maintains this catalog independently; inclusion does not imply endorsement by either upstream author. Original authorship, copyright notices, license texts, and third-party notices remain applicable.
+## Contribute and validate
 
-Licensing is per skill and bundled component. Many skills include Apache 2.0 licenses. Those licenses permit modification and redistribution subject to their conditions, including retaining the license and applicable notices and identifying modified files. They do not grant upstream trademark rights. No single Apache 2.0 license is asserted over the entire repository.
+Start from [template/SKILL.md](./template/SKILL.md) and the [specification reference](./spec). Use English in code and documentation. Include a precise name and description, keep a skill self-contained, and reference only tools and destinations that actually exist. Never mechanically rename a third-party API or license holder.
 
-The existing [docx](./skills/docx/LICENSE.txt), [pdf](./skills/pdf/LICENSE.txt), [pptx](./skills/pptx/LICENSE.txt), and [xlsx](./skills/xlsx/LICENSE.txt) license files contain restrictive Anthropic terms, including prohibitions on copying, derivative works, and redistribution. Their presence in this repository does not establish permission to distribute or use them with Talos. Separate authorization or independently licensed replacements are needed for that purpose. Their contents and licenses are preserved without modification in this update.
+Record upstream revisions and mark modifications for adapted skills. Use independently authored implementations when an upstream license does not grant the required rights. Register each skill once in the marketplace manifest.
 
-Where a skill does not include an explicit license, confirm its licensing with the upstream rights holder before redistribution. Do not infer a grant from adjacent skills. See [Third-Party Notices](./THIRD_PARTY_NOTICES.md) for provenance and bundled-component notices.
-
-## Claude Code compatibility
-
-The repository also retains a Claude Code marketplace manifest. To register this Talos-maintained catalog and install its example collection:
-
-```text
-/plugin marketplace add apilots/skills
-/plugin install example-skills@talos-skills
-```
-
-The marketplace identity is now `talos-skills`; users of the previous `anthropic-agent-skills` identity should re-register this repository. Existing plugin names are retained. The document-skill collection remains subject to the restrictions above.
-
-## Add a skill
-
-Use [template/SKILL.md](./template/SKILL.md) as a starting point. Put each skill in `skills/<name>/SKILL.md` with YAML frontmatter containing a unique lowercase, hyphen-separated `name` and a description of what it does and when to use it. Keep supporting scripts and resources in that skill's directory.
-
-For imported skills, preserve the original license and attribution, record an immutable upstream revision, and mark any modified files. Register the skill in the appropriate collection in [.claude-plugin/marketplace.json](./.claude-plugin/marketplace.json) for Claude Code discovery; Talos discovers the individual skill directories.
-
-Run the repository's validator for each new or changed skill:
+The metadata validator requires PyYAML:
 
 ```sh
-python3 skills/skill-creator/scripts/quick_validate.py skills/<name>
+uv run --with pyyaml python skills/skill-creator/scripts/quick_validate.py skills/<name>
+uv run --with pyyaml python -m unittest discover -s skills/skill-creator/tests -v
+python3 -m unittest discover -s skills/mcp-builder/scripts -p test_evaluation.py -v
 ```
 
-The validator requires PyYAML. Check that every marketplace path exists and that each new skill is registered once. Keep source code, comments, and documentation in English.
+The CLI evaluators use `talos exec`, configured `provider:model` selections, and canonical transcript exports. The skill evaluator isolates each query's local state; the MCP evaluator uses existing Talos MCP installations. Neither bypasses permissions. See the respective skill instructions before running model-backed evaluations.

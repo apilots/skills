@@ -1,4 +1,5 @@
 #!/bin/bash
+# Talos adaptation: delivery instructions updated; original Anthropic license applies.
 set -e
 
 echo "📦 Bundling React app to single HTML artifact..."
@@ -50,5 +51,5 @@ echo ""
 echo "✅ Bundle complete!"
 echo "📄 Output: bundle.html ($FILE_SIZE)"
 echo ""
-echo "You can now use this single HTML file as an artifact in Claude conversations."
+echo "Share the generated HTML file path in your Talos conversation; preview it when the client supports HTML previews."
 echo "To test locally: open bundle.html in your browser"
